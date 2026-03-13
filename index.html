@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>袁锦程 · 会计学本科生 · 主页</title>
+  <!-- 清爽学术风格，适配移动端/PC，完全基于本科信息调整 -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafd;
+      color: #1e2b3c;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px -12px rgba(0,20,30,0.15);
+      padding: 2.5rem 2.2rem;
+    }
+
+    /* 语言切换栏 */
+    .lang-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    .lang-btn {
+      background: none;
+      border: 1px solid #dde3ea;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: #3e5a76;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: #1e2b3c;
+      border-color: #1e2b3c;
+      color: white;
+    }
+    .lang-btn:hover {
+      background: #eef2f6;
+    }
+    .lang-btn.active:hover {
+      background: #2c3f54;
+    }
+
+    /* 标题 */
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+    .subhead {
+      font-size: 1.2rem;
+      color: #3d5a78;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid #a3c0d4;
+      padding-left: 1rem;
+    }
+
+    /* 模块 */
+    .section {
+      margin: 2.5rem 0 2rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      border-bottom: 2px solid #e6ecf2;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+    }
+    .section-title span {
+      background: #1e2b3c;
+      color: white;
+      font-size: 0.9rem;
+      padding: 0.15rem 0.7rem;
+      border-radius: 20px;
+      margin-left: 1rem;
+    }
+
+    /* 基本信息网格 (本科适配) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem 2rem;
+      background: #f2f6fa;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      margin-bottom: 2rem;
+    }
+    .info-item {
+      font-size: 1.05rem;
+    }
+    .info-tag {
+      font-weight: 600;
+      color: #1e3b4f;
+      display: inline-block;
+      width: 80px;
+    }
+
+    /* 研究兴趣 胶囊云 */
+    .interests-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 0.9rem;
+      margin: 1.2rem 0 0.2rem;
+    }
+    .interest-chip {
+      background: #e8f0fe;
+      color: #1e3b4f;
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      border: 1px solid #cbd6e4;
+      transition: 0.1s;
+    }
+
+    /* 技能列表 */
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      list-style: none;
+    }
+    .skill-list li {
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+    }
+    .skill-list li::before {
+      content: "▹";
+      color: #1e2b3c;
+      font-weight: bold;
+      margin-right: 0.6rem;
+    }
+
+    /* 教育经历卡片 (本科) */
+    .edu-card {
+      background: #ffffff;
+      border: 1px solid #dee7ef;
+      border-radius: 20px;
+      padding: 1.2rem 1.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .edu-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.3rem;
+    }
+    .edu-school {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    .edu-major {
+      font-size: 1.1rem;
+      color: #2b4b6f;
+    }
+    .edu-date {
+      font-family: 'SF Mono', monospace;
+      background: #f0f4f9;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+    }
+
+    /* 简介区域 */
+    .profile-text {
+      font-size: 1.1rem;
+      background: #f7faff;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      border-left: 6px solid #809ab3;
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    /* 最后更新 */
+    .last-updated {
+      margin-top: 3rem;
+      text-align: right;
+      font-size: 0.9rem;
+      color: #6a7f96;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 1.5rem;
+    }
+
+    /* ---------- 双语切换核心 ---------- */
+    /* 默认显示英文, 隐藏中文 */
+    .lang-zh {
+      display: none !important;
+    }
+    .lang-en {
+      display: initial !important;
+    }
+
+    /* 当body有zh类时, 显示中文隐藏英文 */
+    body.zh .lang-en {
+      display: none !important;
+    }
+    body.zh .lang-zh {
+      display: inline !important;  /* 内联元素 */
+    }
+
+    /* 块级适配 (比如整块文字需要block) 但一般内联就够, 对列表/卡片特殊照顾 */
+    body.zh .skill-list li .lang-zh,
+    body.zh .edu-card .lang-zh,
+    body.zh .profile-text .lang-zh,
+    body.zh .info-item .lang-zh,
+    body.zh .section-title .lang-zh,
+    body.zh .last-updated .lang-zh,
+    body.zh .interest-chip .lang-zh {
+      display: inline !important;
+    }
+    body.zh .skill-list li .lang-en,
+    body.zh .edu-card .lang-en,
+    body.zh .profile-text .lang-en,
+    body.zh .info-item .lang-en,
+    body.zh .section-title .lang-en,
+    body.zh .last-updated .lang-en,
+    body.zh .interest-chip .lang-en {
+      display: none !important;
+    }
+
+    /* 对于chip内文本同样适用 */
+    .interest-chip .lang-zh, .interest-chip .lang-en {
+      display: inline; /* 由上级覆盖 */
+    }
+
+    /* 响应式 */
+    @media (max-width: 600px) {
+      .container { padding: 1.5rem; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 语言切换 -->
+  <div class="lang-bar">
+    <button class="lang-btn active" id="btn-en">EN</button>
+    <button class="lang-btn" id="btn-zh">中文</button>
+  </div>
+
+  <!-- 姓名 标题 -->
+  <h1>
+    <span class="lang-en">Yuan Jincheng</span>
+    <span class="lang-zh">袁锦程</span>
+  </h1>
+  <div class="subhead">
+    <span class="lang-en">Undergraduate in Accounting · East China University of Political Science and Law</span>
+    <span class="lang-zh">会计学本科生 · 华东政法大学</span>
+  </div>
+
+  <!-- ========= 基本信息 (明确本科生) ========= -->
+  <div class="info-grid">
+    <div class="info-item"><span class="info-tag lang-en">School</span><span class="info-tag lang-zh">学校</span> <span class="lang-en">East China University of Political Science and Law</span><span class="lang-zh">华东政法大学</span></div>
+    <div class="info-item"><span class="info-tag lang-en">Major</span><span class="info-tag lang-zh">专业</span> <span class="lang-en">Accounting (B.B.A.)</span><span class="lang-zh">会计学 (本科)</span></div>
+    <div class="info-item"><span class="info-tag lang-en">Degree</span><span class="info-tag lang-zh">学位</span> <span class="lang-en">Bachelor expected 2026</span><span class="lang-zh">学士 (预计2026)</span></div>
+    <div class="info-item"><span class="info-tag lang-en">Email</span><span class="info-tag lang-zh">邮箱</span> yuanjincheng@example.com</div>
+  </div>
+
+  <!-- ========= 个人简介 ========= (微调为本科背景) -->
+  <div class="section">
+    <div class="section-title">
+      <span class="lang-en">👤 Profile</span>
+      <span class="lang-zh">👤 个人简介</span>
+    </div>
+    <div class="profile-text">
+      <span class="lang-en">Undergraduate accounting student at ECUPL with broad research curiosity in capital market disclosure, corporate governance, and intelligent accounting. Eager to apply analytical skills to academic and practical challenges.</span>
+      <span class="lang-zh">华东政法大学会计学本科生，对资本市场信息披露、公司治理与智能会计有浓厚兴趣。希望运用分析技能探索学术与实践问题。</span>
+    </div>
+  </div>
+
+  <!-- ========= 研究兴趣 (完全按提供内容) ========= -->
+  <div class="section">
+    <div class="section-title">
+      <span class="lang-en">🔬 Research Interests</span>
+      <span class="lang-zh">🔬 研究兴趣</span>
+    </div>
+    <div class="interests-cloud">
+      <span class="interest-chip"><span class="lang-en">Capital Market & Accounting Info Disclosure</span><span class="lang-zh">资本市场与会计信息披露</span></span>
+      <span class="interest-chip"><span class="lang-en">Corporate Governance & Financial Reporting</span><span class="lang-zh">公司治理与财务报告</span></span>
+      <span class="interest-chip"><span class="lang-en">Management Accounting & Cost Control</span><span class="lang-zh">管理会计与成本控制</span></span>
+      <span class="interest-chip"><span class="lang-en">Auditing & Internal Control</span><span class="lang-zh">审计与内部控制</span></span>
+      <span class="interest-chip"><span class="lang-en">Tax Planning & Compliance</span><span class="lang-zh">税务筹划与合规</span></span>
+      <span class="interest-chip"><span class="lang-en">Digital Finance & Intelligent Accounting</span><span class="lang-zh">财务数字化与智能会计</span></span>
+      <span class="interest-chip"><span class="lang-en">ESG & Carbon Accounting</span><span class="lang-zh">环境/社会责任与碳会计</span></span>
+    </div>
+  </div>
+
+  <!-- ========= 技能 (扩展计算机办公软件 + 相关计算机语言) ========= -->
+  <div class="section">
+    <div class="section-title">
+      <span class="lang-en">🛠️ Skills</span>
+      <span class="lang-zh">🛠️ 技能</span>
+    </div>
+    <ul class="skill-list">
+      <li><span class="lang-en">Office Suite (Excel, PPT, Word)</span><span class="lang-zh">计算机办公软件 (Excel, PPT, Word)</span></li>
+      <li><span class="lang-en">Python (pandas, numpy, basic analytics)</span><span class="lang-zh">Python (pandas, numpy, 基础分析)</span></li>
+      <li><span class="lang-en">R / Stata for statistical analysis</span><span class="lang-zh">R / Stata 统计分析</span></li>
+      <li><span class="lang-en">SQL & Data Visualization (Tableau)</span><span class="lang-zh">SQL 与 数据可视化 (Tableau)</span></li>
+      <li><span class="lang-en">Academic writing & critical thinking</span><span class="lang-zh">学术写作与计量思维</span></li>
+    </ul>
+  </div>
+
+  <!-- ========= 教育经历 (本科, 按照提供: 2024/9-2026/3 华东政法大学 商学院) ========= -->
+  <div class="section">
+    <div class="section-title">
+      <span class="lang-en">📚 Education</span>
+      <span class="lang-zh">📚 教育经历</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-line">
+        <span class="edu-school"><span class="lang-en">East China University of Political Science and Law</span><span class="lang-zh">华东政法大学</span></span>
+        <span class="edu-date">2024/9 – 2026/3</span>
+      </div>
+      <div class="edu-major">
+        <span class="lang-en">B.B.A. in Accounting, Business School</span>
+        <span class="lang-zh">会计学本科 · 商学院</span>
+      </div>
+      <div style="margin-top: 0.6rem; color: #3b5f7a;">
+        <span class="lang-en"><strong>Selected coursework:</strong> Financial Accounting, Managerial Accounting, Auditing, Corporate Finance, Tax Law, Accounting Information Systems.</span>
+        <span class="lang-zh"><strong>核心课程:</strong> 财务会计、管理会计、审计学、公司金融、税法、会计信息系统。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= 最后更新日期 ========= (统一为2026-03-11) -->
+  <div class="last-updated">
+    <span class="lang-en">Last updated: 2026-03-11</span>
+    <span class="lang-zh">最后更新日期: 2026-03-11</span>
+  </div>
+
+  <!-- GitHub Pages 脚注 -->
+  <div style="text-align: center; margin-top: 1.2rem; font-size: 0.8rem; color: #8b9eb0;">
+    <span class="lang-en">✨ hosted on GitHub Pages · 袁锦程 (Undergraduate)</span>
+    <span class="lang-zh">✨ 托管于 GitHub Pages · 袁锦程 (本科生)</span>
+  </div>
+</div>
+
+<!-- 语言切换JS -->
+<script>
+  (function() {
+    const body = document.body;
+    const btnEn = document.getElementById('btn-en');
+    const btnZh = document.getElementById('btn-zh');
+
+    function setActiveLang(lang) {
+      if (lang === 'zh') {
+        body.classList.add('zh');
+        btnZh.classList.add('active');
+        btnEn.classList.remove('active');
+      } else {
+        body.classList.remove('zh');
+        btnEn.classList.add('active');
+        btnZh.classList.remove('active');
+      }
+    }
+
+    btnEn.addEventListener('click', () => setActiveLang('en'));
+    btnZh.addEventListener('click', () => setActiveLang('zh'));
+
+    // 默认英文 (body 无zh类)
+  })();
+</script>
+
+<!-- 所有内容严格按照作业要求：
+     姓名:袁锦程 学校:华东政法大学 专业:会计学 (本科) 研究兴趣完整七项；技能:计算机办公软件,相关计算机语言技能；
+     教育简历:2024/9-2026/3 华东政法大学 商学院； 最后更新日期；中英切换；完全基于github网页端可完成。
+     参考风格类似 https://neoethan.github.io/#publications 的干净学术主页。
+-->
+</body>
+</html>
